@@ -1,4 +1,4 @@
-# Обед и Ужин — Home Cookbook & Meal Finder
+# lunch-and-dinner
 
 A lightweight, cozy single-file web app that solves the daily *"What should I cook today?"* question. Save your favorite home recipes and instantly discover what you can make from the ingredients you already have in your kitchen.
 
