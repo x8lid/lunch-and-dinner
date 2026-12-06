@@ -1,0 +1,1792 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Обед и Ужин — домашняя кулинарная книга</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #11141b;
+      --card: #191e28;
+      --input-bg: #131720;
+      --panel-bg: #141822;
+      --text: #ffffff;
+      --text-soft: #e2e8f0;
+      --muted: #9aa6b8;
+      --accent: #ff7a59;
+      --accent-rose: #ec6475;
+      --green: #63e6ab;
+      --green-bg: rgba(69, 209, 150, 0.15);
+      --amber: #ffca6b;
+      --amber-bg: rgba(247, 185, 85, 0.15);
+      --gold: #ffd15c;
+      --gold-bg: rgba(252, 196, 68, 0.15);
+      --danger: #ff9494;
+      --danger-bg: rgba(255, 123, 123, 0.15);
+      --border: #2c3445;
+      --border-soft: #232a38;
+      --radius: 16px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+      --font-display: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-ui: 'Rubik', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body, button, input, select, textarea { font-family: var(--font-ui); }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 52px;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 18% 8%, rgba(255, 122, 89, 0.08), transparent 36%),
+        radial-gradient(circle at 82% 16%, rgba(69, 209, 150, 0.07), transparent 38%),
+        url("data:image/svg+xml,%3Csvg width='84' height='84' viewBox='0 0 84 84' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.025' stroke-width='1.2'%3E%3Ccircle cx='22' cy='22' r='6'/%3E%3Cpath d='M58 15v14M55 15v6a3 3 0 0 0 6 0v-6'/%3E%3Cpath d='M18 60c4-6 10-6 14 0-4 6-10 6-14 0z'/%3E%3Ccircle cx='62' cy='60' r='4'/%3E%3C/g%3E%3C/svg%3E");
+      background-attachment: fixed;
+    }
+
+    /* Шапка */
+    .hero-header {
+      background: radial-gradient(circle at 50% 30%, #2c242c 0%, #221d24 55%, #1e1a20 100%);
+      border-bottom: 1px solid rgba(224, 118, 92, 0.35);
+      padding: 20px 20px 22px;
+      text-align: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    .hero-logo {
+      width: 48px;
+      height: 42px;
+      margin: 0 auto -3px;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 3px 10px rgba(255, 180, 100, 0.18));
+    }
+
+    .hero-logo svg {
+      width: 100%;
+      height: 100%;
+      shape-rendering: geometricPrecision;
+    }
+
+    .hero-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .hero-ornament {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transform: translateY(4.5px);
+    }
+
+    .orn-line {
+      width: 34px;
+      height: 1.5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, rgba(255, 209, 92, 0.65));
+      box-shadow: 0 0 6px rgba(255, 209, 92, 0.25);
+    }
+
+    .hero-ornament.right .orn-line {
+      background: linear-gradient(90deg, rgba(255, 209, 92, 0.65), transparent);
+    }
+
+    .orn-dash {
+      width: 10px;
+      height: 0;
+      border-top: 1.5px dashed rgba(255, 209, 92, 0.58);
+      filter: drop-shadow(0 0 3px rgba(255, 209, 92, 0.28));
+    }
+
+    .orn-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: rgba(255, 209, 92, 0.8);
+      box-shadow:
+        0 0 5px rgba(255, 209, 92, 0.5),
+        0 0 10px rgba(255, 168, 76, 0.25);
+    }
+
+    .hero-title {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 0.96;
+      background: linear-gradient(90deg, #ffffff 0%, #ffe6c7 55%, #ffcf8b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0;
+      font-size: 15px;
+      line-height: 1.4;
+      color: #c5becb;
+    }
+
+    @media (max-width: 600px) {
+      .hero-header {
+        padding: 16px 14px 18px;
+      }
+
+      .hero-logo {
+        width: 40px;
+        height: 35px;
+        margin-bottom: -2px;
+      }
+
+      .hero-title-row {
+        gap: 9px;
+        margin-bottom: 7px;
+      }
+
+      .hero-ornament {
+        transform: translateY(3.5px);
+      }
+
+      .orn-line {
+        width: 18px;
+      }
+
+      .orn-dash {
+        width: 7px;
+      }
+
+      .hero-title {
+        font-size: 28px;
+      }
+
+      .hero-subtitle {
+        font-size: 13.5px;
+        line-height: 1.38;
+      }
+    }
+
+    .container { max-width: 960px; margin: 0 auto; padding: 18px 16px; }
+
+    /* Навигация */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: #191e28;
+      border: 1px solid var(--border);
+      padding: 6px;
+      border-radius: 16px;
+      margin-bottom: 20px;
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    @media (max-width: 660px) {
+      .tabs { grid-template-columns: repeat(2, 1fr); }
+      .tabs .tab-btn:last-child { grid-column: 1 / -1; }
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 1px solid transparent;
+      background: transparent;
+      padding: 12px 10px;
+      border-radius: 11px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover { background: rgba(255, 255, 255, 0.04); color: #ffffff; }
+
+    .tab-btn.active {
+      background: rgba(255, 122, 89, 0.14);
+      border-color: rgba(255, 122, 89, 0.45);
+      color: #ffffff;
+    }
+
+    .tab-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 7px;
+      border-radius: 999px;
+      background: #2b3344;
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .section { display: none; }
+    .section.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .hint { font-size: 0.9rem; color: var(--muted); margin: 0 0 18px; }
+    .form-group { margin-bottom: 16px; }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 7px;
+      color: #f1f5f9;
+      text-align: left;
+    }
+
+    .field-subhint {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    input[type="text"], select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      background: var(--input-bg);
+      color: #ffffff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 76px;
+      line-height: 1.45;
+    }
+
+    input[type="text"]::placeholder, textarea::placeholder { color: #788499; font-weight: 400; }
+    input[type="text"]:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(255, 122, 89, 0.16);
+    }
+
+    .picker-panel {
+      margin-top: 10px;
+      background: var(--panel-bg);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 14px;
+    }
+
+    .picker-group {
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .picker-group:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+
+    .picker-group-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-align: left;
+    }
+
+    .chips-wrap { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chips-wrap:empty { display: none; }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      background: #222938;
+      color: #eef2f7;
+      border: 1px solid #354055;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.14s;
+    }
+    .chip:hover { background: #2c3548; border-color: #4f5e7a; }
+    .chip.selected {
+      background: linear-gradient(135deg, var(--accent), var(--accent-rose));
+      color: #ffffff;
+      border-color: transparent;
+      font-weight: 600;
+    }
+    .chip.removable {
+      background: var(--green-bg);
+      color: var(--green);
+      border-color: rgba(99, 230, 171, 0.4);
+      font-weight: 600;
+    }
+
+    /* Кнопки */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 17px;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      font-size: 0.93rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #219365 0%, #17754f 100%);
+      border-color: rgba(99, 230, 171, 0.35);
+      color: #ffffff;
+      width: 100%;
+      padding: 13px 18px;
+      font-size: 0.97rem;
+      box-shadow: 0 6px 18px rgba(29, 138, 94, 0.3);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #27a773 0%, #1c885c 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(39, 167, 115, 0.36);
+    }
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary { background: #252c3b; color: #f1f5f9; border-color: #364054; }
+    .btn-secondary:hover { background: #2f384b; }
+
+    .btn-sm { padding: 7px 11px; font-size: 0.82rem; border-radius: 9px; }
+    .btn-danger { background: var(--danger-bg); color: var(--danger); border-color: rgba(255, 148, 148, 0.32); }
+
+    .btn-danger-solid {
+      background: linear-gradient(135deg, #c9444c 0%, #a8323a 100%);
+      border-color: rgba(255, 148, 148, 0.35);
+      color: #ffffff;
+    }
+    .btn-danger-solid:hover {
+      background: linear-gradient(135deg, #d84e57 0%, #b93a42 100%);
+    }
+
+    .btn-star {
+      background: #252c3b;
+      color: #8f9bb0;
+      border-color: #364054;
+      padding: 7px 9px;
+      min-width: 34px;
+      line-height: 1;
+    }
+    .btn-star:hover {
+      background: #2f384b;
+      color: var(--gold);
+      border-color: rgba(255, 209, 92, 0.45);
+    }
+    .btn-star svg {
+      width: 16px;
+      height: 16px;
+      display: block;
+      transition: transform 0.16s ease, fill 0.16s ease, stroke 0.16s ease;
+    }
+    .btn-star:hover svg {
+      transform: scale(1.08);
+    }
+    .btn-star.active {
+      background: var(--gold-bg);
+      color: var(--gold);
+      border-color: rgba(255, 209, 92, 0.48);
+      box-shadow: 0 0 12px rgba(255, 209, 92, 0.18);
+    }
+    .btn-star.active svg {
+      fill: var(--gold);
+      stroke: var(--gold);
+    }
+
+    .btn-fav-filter {
+      background: #252c3b;
+      color: #d6deeb;
+      border-color: #364054;
+      padding: 11px 14px;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+    .btn-fav-filter:hover {
+      background: #2f384b;
+      color: var(--gold);
+      border-color: rgba(255, 209, 92, 0.45);
+    }
+    .btn-fav-filter svg {
+      width: 16px;
+      height: 16px;
+      display: block;
+      flex-shrink: 0;
+      color: #8f9bb0;
+      transition: transform 0.16s ease, fill 0.16s ease, stroke 0.16s ease, color 0.16s ease;
+    }
+    .btn-fav-filter:hover svg {
+      color: var(--gold);
+    }
+    .btn-fav-filter.active {
+      background: var(--gold-bg);
+      color: var(--gold);
+      border-color: rgba(255, 209, 92, 0.52);
+      box-shadow: 0 0 14px rgba(255, 209, 92, 0.16);
+    }
+    .btn-fav-filter.active svg {
+      color: var(--gold);
+      fill: var(--gold);
+      stroke: var(--gold);
+    }
+
+    .btn-trash {
+      background: #252c3b;
+      color: #8f9bb0;
+      border-color: #364054;
+      padding: 7px 9px;
+      min-width: 34px;
+      line-height: 1;
+    }
+    .btn-trash:hover {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: rgba(255, 148, 148, 0.42);
+    }
+    .btn-trash svg {
+      width: 16px;
+      height: 16px;
+      display: block;
+      transition: transform 0.16s ease;
+    }
+    .btn-trash:hover svg {
+      transform: scale(1.06);
+    }
+
+    .photo-upload {
+      border: 1.5px dashed #3b4559;
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+      cursor: pointer;
+      background: var(--input-bg);
+      color: var(--text-soft);
+      font-size: 0.92rem;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .photo-upload:hover { border-color: var(--accent); color: #ffffff; }
+
+    .photo-preview {
+      max-width: 100%;
+      max-height: 210px;
+      border-radius: 11px;
+      margin-top: 12px;
+      display: none;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+
+    /* Карточки */
+    .dishes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 16px;
+    }
+
+    .dish-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .dish-card:hover { transform: translateY(-2px); border-color: #46526b; }
+    .dish-card.is-fav { border-color: rgba(255, 209, 92, 0.42); }
+    .dish-card.is-fav:hover { border-color: rgba(255, 209, 92, 0.65); }
+
+    .dish-media {
+      position: relative;
+      width: 100%;
+    }
+
+    .dish-img {
+      width: 100%;
+      height: 168px;
+      object-fit: cover;
+      background: radial-gradient(circle at center, #252c3b 0%, #151922 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .dish-status-pill {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      padding: 4px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+    .dish-status-pill.badge-full {
+      background: rgba(16, 42, 31, 0.86);
+      color: var(--green);
+      border-color: rgba(99, 230, 171, 0.45);
+    }
+    .dish-status-pill.badge-part {
+      background: rgba(42, 31, 14, 0.86);
+      color: var(--amber);
+      border-color: rgba(255, 202, 107, 0.45);
+    }
+
+    .dish-body { padding: 10px 15px 13px; flex: 1; display: flex; flex-direction: column; }
+
+    .dish-body > :last-child { margin-bottom: 0; }
+
+    .badge { padding: 3px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; white-space: nowrap; flex-shrink: 0; }
+    .badge-full { background: var(--green-bg); color: var(--green); }
+    .badge-part { background: var(--amber-bg); color: var(--amber); }
+
+    .dish-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .dish-header-row .badge {
+      align-self: flex-start;
+      margin-top: 1px;
+    }
+
+    .dish-title {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #ffffff;
+    }
+
+    .dish-body > .dish-title {
+      margin: 0 0 4px;
+    }
+
+    .dish-header-row .dish-title {
+      margin: 0;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .dish-date {
+      font-size: 0.72rem;
+      color: rgba(154, 166, 184, 0.62);
+      font-weight: 400;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .dish-note {
+      font-size: 0.87rem;
+      color: #ffece4;
+      background: rgba(255, 255, 255, 0.04);
+      border-left: 3px solid var(--accent-rose);
+      padding: 7px 10px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 8px;
+      white-space: pre-line;
+    }
+
+    .dish-ings { font-size: 0.89rem; color: var(--text-soft); margin-bottom: 8px; flex: 1; }
+    .dish-ings strong { color: #ffffff; font-weight: 600; }
+
+    .missing-box {
+      background: var(--amber-bg);
+      border: 1px solid rgba(255, 202, 107, 0.3);
+      color: var(--amber);
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 0;
+    }
+
+    .dish-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+      padding-top: 2px;
+    }
+
+    .dish-actions-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Модальные окна */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 10, 15, 0.8);
+      backdrop-filter: blur(6px);
+      z-index: 90;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; animation: fadeIn 0.18s ease; }
+
+    #deleteConfirmModal { z-index: 100; }
+
+    .modal-card {
+      background: var(--card);
+      border: 1.5px solid #3c475f;
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65);
+    }
+
+    .confirm-modal-card {
+      max-width: 400px;
+      text-align: center;
+      padding: 24px 22px 20px;
+    }
+    .confirm-title {
+      margin: 0 0 8px;
+      font-size: 1.18rem;
+    }
+    .confirm-text {
+      margin: 0 0 20px;
+      font-size: 0.94rem;
+      color: var(--text-soft);
+      line-height: 1.45;
+    }
+    .confirm-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .modal-header h2 { margin: 0; }
+
+    .modal-actions { display: flex; gap: 10px; margin-top: 18px; }
+    .modal-actions .btn-primary { flex: 1; width: auto; }
+
+    .modal-danger-zone {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      justify-content: center;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .toolbar-left {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .toolbar-left input[type="text"] {
+      flex: 1;
+      min-width: 190px;
+      max-width: 340px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-soft);
+      font-size: 0.95rem;
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px dashed var(--border);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      width: max-content;
+      max-width: calc(100vw - 32px);
+      background: linear-gradient(135deg, #32251d 0%, #442f22 100%);
+      border: 1px solid rgba(255, 207, 139, 0.55);
+      color: #fff2db;
+      padding: 12px 22px;
+      border-radius: 16px;
+      font-size: 0.94rem;
+      font-weight: 500;
+      line-height: 1.4;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.52), 0 0 20px rgba(255, 184, 107, 0.16);
+      z-index: 120;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+    .toast.toast-success {
+      background: linear-gradient(135deg, #163327 0%, #1c4434 100%);
+      border-color: rgba(99, 230, 171, 0.55);
+      color: #ebfff5;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.52), 0 0 20px rgba(99, 230, 171, 0.16);
+    }
+    .toast.toast-error {
+      background: linear-gradient(135deg, #36191e 0%, #482026 100%);
+      border-color: rgba(255, 148, 148, 0.55);
+      color: #ffecec;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.52), 0 0 20px rgba(255, 123, 123, 0.16);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<header class="hero-header">
+  <div class="hero-logo" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="15 22 90 79" fill="none">
+      <defs>
+        <linearGradient id="g39" x1="20" y1="60" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#48CAE4"/>
+          <stop offset="1" stop-color="#023E8A"/>
+        </linearGradient>
+      </defs>
+      <circle cx="44" cy="48" r="16" fill="#FF4D6D"/>
+      <circle cx="72" cy="42" r="18" fill="#FFD166"/>
+      <circle cx="60" cy="56" r="14" fill="#06D6A0"/>
+      <path d="M18 58H102C100 84 82 98 60 98C38 98 20 84 18 58Z" fill="rgba(255,255,255,0.25)" stroke="rgba(255,255,255,0.7)" stroke-width="2.5"/>
+    </svg>
+  </div>
+
+  <div class="hero-title-row">
+    <span class="hero-ornament left" aria-hidden="true">
+      <span class="orn-line"></span>
+      <span class="orn-dash"></span>
+      <span class="orn-dot"></span>
+    </span>
+
+    <h1 class="hero-title">Обед и Ужин</h1>
+
+    <span class="hero-ornament right" aria-hidden="true">
+      <span class="orn-dot"></span>
+      <span class="orn-dash"></span>
+      <span class="orn-line"></span>
+    </span>
+  </div>
+
+  <p class="hero-subtitle">
+    Больше никаких вопросов «что приготовить?». Сохраняйте любимые блюда, следите за
+    продуктами в холодильнике и находите рецепты из того, что уже есть дома.
+  </p>
+</header>
+
+<div class="container">
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="add">+ Добавить блюдо</button>
+    <button class="tab-btn" data-tab="suggest">🥕 Что приготовить?</button>
+    <button class="tab-btn" data-tab="book">📖 Мои блюда <span class="tab-count" id="countBadge">0</span></button>
+  </nav>
+
+  <!-- ВКЛАДКА 1: ДОБАВИТЬ БЛЮДО -->
+  <section id="tab-add" class="section active">
+    <div class="card">
+      <h2>Сегодня на кухне</h2>
+      <p class="hint">Соберите свою семейную книгу блюд. Добавляйте так, как готовите их дома.</p>
+
+      <form id="dishForm">
+        <div class="form-group">
+          <label for="dishName">Название блюда</label>
+          <input type="text" id="dishName" placeholder="Например, домашний плов" />
+          <div class="field-subhint">Название можно не указывать — приложение предложит вариант автоматически.</div>
+        </div>
+
+        <div class="form-group">
+          <label for="ingInput">Ингредиенты (нажимайте на продукты ниже или допишите своё)</label>
+          <div style="display:flex; gap:8px;">
+            <input type="text" id="ingInput" placeholder="Добавить продукт вручную" />
+            <button type="button" class="btn btn-secondary" id="addIngBtn">Добавить</button>
+          </div>
+
+          <div class="chips-wrap" id="selectedIngsWrap" style="margin-top:10px;"></div>
+
+          <input type="text" id="formPickerSearch" placeholder="Найти продукт в списке" style="margin-top:10px;" />
+          <div class="picker-panel" id="formPickerPanel"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="dishNote">Секрет или заметка (по желанию)</label>
+          <textarea id="dishNote" rows="3" placeholder="Например: 2 стакана воды на 1 стакан риса, томить 20 мин"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Фото блюда</label>
+          <label class="photo-upload" for="dishPhoto">
+            + Добавить фотографию блюда
+            <input type="file" id="dishPhoto" accept="image/*" style="display:none" />
+            <img id="photoPreview" class="photo-preview" alt="" />
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Сохранить в «Мои блюда»</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ВКЛАДКА 2: ЧТО ПРИГОТОВИТЬ -->
+  <section id="tab-suggest" class="section">
+    <div class="card">
+      <h2>Что сейчас есть дома?</h2>
+      <p class="hint">Отметьте продукты, которые есть в холодильнике и шкафу — я подскажу только ваши проверенные блюда.</p>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
+        <input type="text" id="fridgeSearch" placeholder="Дописать редкий продукт вручную (через запятую)" style="flex:1; min-width:220px;" />
+        <button type="button" class="btn btn-secondary btn-sm" id="clearFridgeBtn">Сбросить выбор (<span id="fridgeCount">0</span>)</button>
+      </div>
+
+      <input type="text" id="fridgePickerSearch" placeholder="Найти продукт в списке" />
+      <div class="picker-panel" id="fridgePickerPanel"></div>
+    </div>
+
+    <div id="suggestionsResult"></div>
+  </section>
+
+  <!-- ВКЛАДКА 3: МОИ БЛЮДА -->
+  <section id="tab-book" class="section">
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <input type="text" id="bookSearch" placeholder="Поиск по моим блюдам..." />
+        <button type="button" class="btn btn-fav-filter" id="favFilterBtn" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 2.5 14.95 8.48 21.55 9.44 16.77 14.1 17.9 20.67 12 17.56 6.1 20.67 7.23 14.1 2.45 9.44 9.05 8.48 12 2.5" />
+          </svg>
+          <span>Избранное</span>
+        </button>
+      </div>
+      <button type="button" class="btn btn-danger btn-sm" id="clearAllBtn">Очистить мои блюда</button>
+    </div>
+    <div id="bookGrid" class="dishes-grid"></div>
+  </section>
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО РЕДАКТИРОВАНИЯ БЛЮДА -->
+<div class="modal-backdrop" id="editModal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2>Редактировать блюдо</h2>
+      <button type="button" class="btn btn-secondary btn-sm" onclick="closeEditModal()">✕</button>
+    </div>
+
+    <form id="editDishForm">
+      <div class="form-group">
+        <label for="editDishName">Название блюда</label>
+        <input type="text" id="editDishName" placeholder="Оставьте пустым — приложение подберёт само" />
+      </div>
+
+      <div class="form-group">
+        <label for="editIngInput">Ингредиенты</label>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="editIngInput" placeholder="Добавить продукт вручную" />
+          <button type="button" class="btn btn-secondary" id="editAddIngBtn">Добавить</button>
+        </div>
+        <div class="chips-wrap" id="editSelectedIngsWrap" style="margin-top:10px;"></div>
+
+        <input type="text" id="editPickerSearch" placeholder="Найти продукт в списке" style="margin-top:10px;" />
+        <div class="picker-panel" id="editPickerPanel"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="editDishNote">Описание или секрет блюда</label>
+        <textarea id="editDishNote" rows="3" placeholder="Например: 2 стакана воды на 1 стакан риса, томить 20 мин"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Фото блюда</label>
+        <label class="photo-upload" for="editDishPhoto">
+          + Загрузить или заменить фотографию
+          <input type="file" id="editDishPhoto" accept="image/*" style="display:none" />
+          <img id="editPhotoPreview" class="photo-preview" alt="" />
+        </label>
+        <div style="margin-top:8px;">
+          <button type="button" class="btn btn-danger btn-sm" id="editRemovePhotoBtn" style="display:none;">Удалить текущее фото</button>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" onclick="closeEditModal()">Отмена</button>
+        <button type="submit" class="btn btn-primary">✅ Сохранить изменения</button>
+      </div>
+
+      <div class="modal-danger-zone">
+        <button type="button" class="btn btn-danger btn-sm" id="editDeleteDishBtn">Удалить блюдо</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО ПОДТВЕРЖДЕНИЯ УДАЛЕНИЯ -->
+<div class="modal-backdrop" id="deleteConfirmModal" role="dialog" aria-modal="true" aria-labelledby="deleteConfirmTitle">
+  <div class="modal-card confirm-modal-card">
+    <h2 id="deleteConfirmTitle" class="confirm-title">Удалить блюдо?</h2>
+    <p id="deleteConfirmText" class="confirm-text"></p>
+    <div class="confirm-actions">
+      <button type="button" class="btn btn-secondary" id="confirmNoBtn">Нет</button>
+      <button type="button" class="btn btn-danger-solid" id="confirmYesBtn">Да</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+  const STORAGE_KEY = 'home_kitchen_dishes_v2';
+  const DEFAULT_AUTHOR = 'Ваша кухня';
+
+  const CIS_CATALOG = [
+    {
+      title: '🥩 Мясо, птица и рыба',
+      color: '#ff8a7a',
+      items: ['курица', 'фарш', 'говядина', 'баранина', 'индейка', 'печень', 'рыба', 'тушёнка', 'колбаса', 'сосиски']
+    },
+    {
+      title: '🥕 Овощи и грибы',
+      color: '#63e6ab',
+      items: ['картошка', 'лук', 'морковь', 'капуста', 'свёкла', 'помидоры', 'огурцы', 'чеснок', 'кабачки', 'баклажаны', 'тыква', 'болгарский перец', 'зелёный горошек', 'кукуруза', 'грибы', 'редис']
+    },
+    {
+      title: '🥛 Молочка и яйца',
+      color: '#ffe082',
+      items: ['яйца', 'молоко', 'сметана', 'творог', 'сыр', 'сливочное масло', 'кефир', 'сливки', 'майонез']
+    },
+    {
+      title: '🌾 Крупы, макароны и бобовые',
+      color: '#f7b955',
+      items: ['рис', 'гречка', 'макароны', 'вермишель', 'овсянка', 'пшено', 'перловка', 'манка', 'горох', 'фасоль', 'чечевица']
+    },
+    {
+      title: '🍞 Хлеб, мука и масла',
+      color: '#ffb3c4',
+      items: ['хлеб', 'батон', 'лаваш', 'мука', 'растительное масло', 'сахар', 'мёд', 'дрожжи', 'панировочные сухари']
+    },
+    {
+      title: '🍎 Фрукты и ягоды',
+      color: '#ff9e80',
+      items: ['яблоки', 'груши', 'бананы', 'лимон', 'апельсины', 'сливы', 'вишня', 'ягоды', 'изюм', 'сухофрукты']
+    },
+    {
+      title: '🌿 Зелень, специи и соусы',
+      color: '#7ee8fa',
+      items: ['укроп', 'петрушка', 'зелёный лук', 'кинза', 'томатная паста', 'кетчуп', 'соевый соус', 'горчица', 'уксус']
+    }
+  ];
+
+  const SYNONYMS = [
+    ['яйцо', 'яйца', 'яиц'],
+    ['картошка', 'картофель', 'картофеля'],
+    ['хлеб', 'батон', 'булка'],
+    ['макароны', 'вермишель', 'спагетти', 'лапша'],
+    ['помидор', 'помидоры', 'томат', 'томаты'],
+    ['огурец', 'огурцы'],
+    ['кабачок', 'кабачки'],
+    ['баклажан', 'баклажаны'],
+    ['яблоко', 'яблоки'],
+    ['груша', 'груши'],
+    ['слива', 'сливы'],
+    ['банан', 'бананы'],
+    ['апельсин', 'апельсины'],
+    ['гриб', 'грибы', 'шампиньоны'],
+    ['сосиска', 'сосиски', 'сардельки'],
+    ['зелень', 'укроп', 'петрушка', 'кинза'],
+    ['мясо', 'говядина', 'баранина', 'телятина'],
+    ['масло', 'растительное масло', 'подсолнечное масло']
+  ];
+
+  const WITH_CASE = {
+    'курица': 'курицей', 'фарш': 'фаршем', 'говядина': 'говядиной', 'баранина': 'бараниной',
+    'индейка': 'индейкой', 'печень': 'печенью', 'рыба': 'рыбой', 'тушёнка': 'тушёнкой',
+    'колбаса': 'колбасой', 'сосиски': 'сосисками', 'картошка': 'картошкой', 'картофель': 'картошкой',
+    'лук': 'луком', 'морковь': 'морковью', 'капуста': 'капустой', 'свёкла': 'свёклой',
+    'помидоры': 'помидорами', 'огурцы': 'огурцами', 'чеснок': 'чесноком', 'кабачки': 'кабачками',
+    'баклажаны': 'баклажанами', 'тыква': 'тыквой', 'болгарский перец': 'перцем',
+    'зелёный горошек': 'горошком', 'кукуруза': 'кукурузой', 'грибы': 'грибами', 'редис': 'редисом',
+    'яйца': 'яйцами', 'яйцо': 'яйцом', 'молоко': 'молоком', 'сметана': 'сметаной',
+    'творог': 'творогом', 'сыр': 'сыром', 'сливочное масло': 'сливочным маслом', 'кефир': 'кефиром',
+    'сливки': 'сливками', 'майонез': 'майонезом', 'рис': 'рисом', 'гречка': 'гречкой',
+    'макароны': 'макаронами', 'вермишель': 'вермишелью', 'овсянка': 'овсянкой', 'пшено': 'пшеном',
+    'перловка': 'перловкой', 'манка': 'манкой', 'горох': 'горохом', 'фасоль': 'фасолью',
+    'чечевица': 'чечевицей', 'хлеб': 'хлебом', 'батон': 'батоном', 'лаваш': 'лавашом',
+    'мука': 'мукой', 'растительное масло': 'маслом', 'сахар': 'сахаром', 'мёд': 'мёдом',
+    'яблоки': 'яблоками', 'груши': 'грушами', 'бананы': 'бананами', 'лимон': 'лимоном',
+    'апельсины': 'апельсинами', 'сливы': 'сливами', 'вишня': 'вишней', 'ягоды': 'ягодами',
+    'изюм': 'изюмом', 'сухофрукты': 'сухофруктами', 'укроп': 'укропом', 'петрушка': 'петрушкой',
+    'зелёный лук': 'зелёным луком', 'кинза': 'кинзой', 'томатная паста': 'томатной пастой'
+  };
+
+  function withPrep(instWord) {
+    const w = norm(instWord || '');
+    const useSo = /^(с[бвгджзклмнпрстфхцчшщ]|з[бвгджзклмнпрстфхцчшщ]|ш[бвгджзклмнпрстфхцчшщ]|щ[бвгджзклмнпрстфхцчшщ]|ль|мн|рж)/.test(w);
+    return (useSo ? 'со ' : 'с ') + instWord;
+  }
+
+  function generateDishName(ings) {
+    const has = (word) => ings.some(i => areSameOrSynonym(norm(i), norm(word)));
+    if (has('свёкла') && has('капуста')) return 'Борщ';
+    if (has('курица') && has('рис') && has('морковь')) return 'Плов с курицей';
+    if ((has('говядина') || has('баранина')) && has('рис') && has('морковь')) return 'Плов';
+    if (has('фарш') && (has('макароны') || has('вермишель'))) return 'Макароны по-флотски';
+    if (has('фарш') && has('капуста')) return 'Ленивые голубцы';
+    if (has('фарш') && has('картошка')) return 'Котлеты с картошкой';
+    if (has('творог') && has('яйца') && has('мука')) return 'Сырники';
+    if (has('яблоки') && has('яйца') && has('мука')) return 'Яблочная шарлотка';
+    if (has('кабачки') && has('яйца') && has('мука')) return 'Кабачковые оладьи';
+    if (has('яйца') && has('молоко') && has('мука')) return 'Блинчики';
+    if (has('яйца') && has('молоко') && !has('картошка')) return 'Нежный омлет';
+    if (has('яйца') && has('помидоры') && !has('мука') && !has('картошка')) return 'Яичница с помидорами';
+    if (has('яйца') && (has('колбаса') || has('сосиски')) && !has('картошка') && !has('мука')) {
+      return has('сосиски') ? 'Яичница с сосисками' : 'Яичница с колбасой';
+    }
+    if (has('курица') && has('вермишель')) return 'Куриный суп с вермишелью';
+    if (has('гречка') && has('тушёнка')) return 'Гречка с тушёнкой';
+    if (has('лаваш') && has('сыр')) return 'Лаваш с сыром';
+    if (has('тыква') && (has('рис') || has('пшено'))) return 'Тыквенная каша';
+    if (has('капуста') && has('яблоки')) return 'Тушёная капуста с яблоками';
+    if (has('картошка') && has('грибы')) return 'Жареная картошка с грибами';
+    if (has('помидоры') && has('огурцы') && ings.length <= 5 && !has('курица') && !has('фарш') && !has('говядина') && !has('баранина') && !has('рыба')) {
+      return 'Свежий овощной салат';
+    }
+
+    const proteins = ['курица', 'говядина', 'баранина', 'индейка', 'фарш', 'рыба', 'печень', 'тушёнка', 'колбаса', 'сосиски'];
+    const grains = ['гречка', 'рис', 'макароны', 'вермишель', 'картошка', 'пшено', 'перловка', 'фасоль', 'горох', 'чечевица'];
+    const main = ings.find(i => proteins.includes(norm(i))) || ings.find(i => grains.includes(norm(i))) || ings[0];
+    const others = ings.filter(i => i !== main).slice(0, 2);
+    const capMain = main.charAt(0).toUpperCase() + main.slice(1);
+    if (!others.length) return `Блюдо ${withPrep(WITH_CASE[norm(main)] || main)}`;
+    const withParts = others.map(o => WITH_CASE[norm(o)] || o);
+    return `${capMain} ${withPrep(withParts[0])}${withParts[1] ? ' и ' + withParts[1] : ''}`;
+  }
+
+  function splitIngredients(raw) {
+    return String(raw || '').split(/[,.;\n]+/).map(s => s.trim().toLowerCase()).filter(Boolean);
+  }
+  function norm(str) { return str.trim().toLowerCase().replace(/ё/g, 'е'); }
+
+  function loadJSON(key, fallback) {
+    try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
+    catch { return fallback; }
+  }
+
+  let dishes = loadJSON(STORAGE_KEY, []);
+  let formIngredients = [];
+  let compressedPhotoData = '';
+  let selectedFridgeIngs = new Set();
+  let formPickerFilter = '';
+  let fridgePickerFilter = '';
+  let sortFavoritesFirst = false;
+
+  let editingDishId = null;
+  let editIngredients = [];
+  let editPhotoData = '';
+  let editPickerFilter = '';
+  let pendingDeleteDishId = null;
+  let toastTimer = null;
+
+  (function migrateOldDishes() {
+    let changed = false;
+    dishes.forEach(d => {
+      const expanded = [];
+      (d.ingredients || []).forEach(ing => {
+        const parts = splitIngredients(ing);
+        if (parts.length > 1) changed = true;
+        parts.forEach(p => { if (!expanded.some(e => norm(e) === norm(p))) expanded.push(p); });
+      });
+      d.ingredients = expanded;
+    });
+    if (changed) localStorage.setItem(STORAGE_KEY, JSON.stringify(dishes));
+  })();
+
+  const tabs = document.querySelectorAll('.tab-btn');
+  const sections = document.querySelectorAll('.section');
+  const countBadge = document.getElementById('countBadge');
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(dishes));
+    } catch {
+      showToast('Память браузера заполнена! Удалите лишние фото.', 'error');
+    }
+    countBadge.textContent = dishes.length;
+  }
+
+  function escapeHtml(str) {
+    return String(str || '').replace(/[&<>"']/g, s => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[s]));
+  }
+
+  function showToast(msg, type = 'success') {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.remove('toast-success', 'toast-error');
+    if (type === 'error') t.classList.add('toast-error');
+    else if (type === 'success') t.classList.add('toast-success');
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 3600);
+  }
+
+  function compressImage(file, maxSize = 400) {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          let w = img.width, h = img.height;
+          if (w > h && w > maxSize) { h = Math.round(h * maxSize / w); w = maxSize; }
+          else if (h > maxSize) { w = Math.round(w * maxSize / h); h = maxSize; }
+          canvas.width = w; canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL('image/jpeg', 0.72));
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  tabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabs.forEach(b => b.classList.remove('active'));
+      sections.forEach(s => s.classList.remove('active'));
+      btn.classList.add('active');
+      const target = btn.dataset.tab;
+      document.getElementById('tab-' + target).classList.add('active');
+      if (target === 'suggest') renderSuggestTab();
+      if (target === 'book') renderBookTab();
+    });
+  });
+
+  function renderPickerPanel({ containerId, selectedCheckFn, onToggleFn, filterText }) {
+    const box = document.getElementById(containerId);
+    const q = norm(filterText || '');
+    let html = '';
+    let totalShown = 0;
+
+    CIS_CATALOG.forEach(group => {
+      const visibleItems = group.items.filter(item => !q || norm(item).includes(q));
+      if (!visibleItems.length) return;
+      totalShown += visibleItems.length;
+      html += `
+        <div class="picker-group">
+          <div class="picker-group-title" style="color:${group.color};">${escapeHtml(group.title)}</div>
+          <div class="chips-wrap">
+            ${visibleItems.map(item => {
+              const active = selectedCheckFn(item);
+              return `<div class="chip ${active ? 'selected' : ''}" data-item="${escapeHtml(item)}">${active ? '✓ ' : ''}${escapeHtml(item)}</div>`;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    });
+
+    if (totalShown === 0) {
+      html = `<div style="text-align:center; color:var(--muted); padding:10px; font-size:0.9rem;">Ничего не найдено по запросу «${escapeHtml(filterText)}» — можете просто дописать его в строку выше.</div>`;
+    }
+    box.innerHTML = html;
+    box.querySelectorAll('.chip[data-item]').forEach(chip => {
+      chip.onclick = () => onToggleFn(chip.dataset.item);
+    });
+  }
+
+  // --- ВКЛАДКА 1: Добавить блюдо ---
+  function renderFormPicker() {
+    renderPickerPanel({
+      containerId: 'formPickerPanel',
+      selectedCheckFn: (item) => formIngredients.some(i => norm(i) === norm(item)),
+      onToggleFn: (item) => {
+        const idx = formIngredients.findIndex(i => norm(i) === norm(item));
+        if (idx >= 0) formIngredients.splice(idx, 1);
+        else formIngredients.push(item.toLowerCase());
+        renderFormIngredients();
+        renderFormPicker();
+      },
+      filterText: formPickerFilter
+    });
+  }
+
+  document.getElementById('formPickerSearch').addEventListener('input', (e) => {
+    formPickerFilter = e.target.value;
+    renderFormPicker();
+  });
+
+  function renderFormIngredients() {
+    const wrap = document.getElementById('selectedIngsWrap');
+    wrap.innerHTML = '';
+    formIngredients.forEach((ing, idx) => {
+      const chip = document.createElement('div');
+      chip.className = 'chip removable';
+      chip.innerHTML = `${escapeHtml(ing)} <span>×</span>`;
+      chip.onclick = () => {
+        formIngredients.splice(idx, 1);
+        renderFormIngredients();
+        renderFormPicker();
+      };
+      wrap.appendChild(chip);
+    });
+  }
+
+  function addFormIngredient(raw) {
+    splitIngredients(raw).forEach(clean => {
+      if (!formIngredients.some(i => norm(i) === norm(clean))) formIngredients.push(clean);
+    });
+    renderFormIngredients();
+    renderFormPicker();
+  }
+
+  document.getElementById('addIngBtn').onclick = () => {
+    const inp = document.getElementById('ingInput');
+    addFormIngredient(inp.value);
+    inp.value = '';
+    inp.focus();
+  };
+
+  document.getElementById('ingInput').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); document.getElementById('addIngBtn').click(); }
+  });
+
+  document.getElementById('dishPhoto').addEventListener('change', async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    compressedPhotoData = await compressImage(file);
+    const preview = document.getElementById('photoPreview');
+    preview.src = compressedPhotoData;
+    preview.style.display = 'inline-block';
+  });
+
+  document.getElementById('dishForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const pendingIng = document.getElementById('ingInput').value;
+    if (pendingIng.trim()) { addFormIngredient(pendingIng); document.getElementById('ingInput').value = ''; }
+    if (formIngredients.length === 0) { showToast('Выберите или добавьте хотя бы один продукт!', 'error'); return; }
+
+    let dishTitle = document.getElementById('dishName').value.trim();
+    let autoNamed = false;
+    if (!dishTitle) {
+      dishTitle = generateDishName(formIngredients);
+      autoNamed = true;
+    }
+
+    const newDish = {
+      id: Date.now().toString(),
+      author: DEFAULT_AUTHOR,
+      name: dishTitle,
+      ingredients: [...formIngredients],
+      note: document.getElementById('dishNote').value.trim(),
+      photo: compressedPhotoData,
+      isPublic: false,
+      isFavorite: false,
+      cookCount: 1,
+      lastCooked: new Date().toLocaleDateString('ru-RU')
+    };
+
+    dishes.unshift(newDish);
+    saveState();
+
+    e.target.reset();
+    formIngredients = [];
+    formPickerFilter = '';
+    document.getElementById('formPickerSearch').value = '';
+    compressedPhotoData = '';
+    const preview = document.getElementById('photoPreview');
+    preview.src = '';
+    preview.style.display = 'none';
+    renderFormIngredients();
+    renderFormPicker();
+
+    showToast(autoNamed
+      ? `Назвали блюдо «${newDish.name}» и добавили в ваше меню! ✅`
+      : `«${newDish.name}» добавлено в ваше меню — приятной готовки! ✅`, 'success');
+  });
+
+  // --- ВКЛАДКА 2: Что приготовить? ---
+  function renderSuggestTab() {
+    document.getElementById('fridgeCount').textContent = selectedFridgeIngs.size;
+    renderPickerPanel({
+      containerId: 'fridgePickerPanel',
+      selectedCheckFn: (item) => selectedFridgeIngs.has(norm(item)),
+      onToggleFn: (item) => {
+        const key = norm(item);
+        if (selectedFridgeIngs.has(key)) selectedFridgeIngs.delete(key);
+        else selectedFridgeIngs.add(key);
+        renderSuggestTab();
+      },
+      filterText: fridgePickerFilter
+    });
+    renderSuggestions();
+  }
+
+  document.getElementById('fridgePickerSearch').addEventListener('input', (e) => {
+    fridgePickerFilter = e.target.value;
+    renderSuggestTab();
+  });
+
+  function areSameOrSynonym(a, b) {
+    if (a === b) return true;
+    for (const group of SYNONYMS) {
+      const hasA = group.some(w => a === w || a.includes(w));
+      const hasB = group.some(w => b === w || b.includes(w));
+      if (hasA && hasB) return true;
+    }
+    if (a.length >= 4 && b.length >= 4) {
+      if (a.includes(b.slice(0, 4)) || b.includes(a.slice(0, 4))) return true;
+    }
+    return false;
+  }
+
+  function ingredientMatches(dishIng, availableList) {
+    const nDish = norm(dishIng);
+    return availableList.some(avail => areSameOrSynonym(nDish, avail));
+  }
+
+  function renderSuggestions() {
+    const container = document.getElementById('suggestionsResult');
+    const manualList = splitIngredients(document.getElementById('fridgeSearch').value).map(norm);
+    const available = Array.from(new Set([...selectedFridgeIngs, ...manualList]));
+
+    if (dishes.length === 0) {
+      container.innerHTML = `<div class="empty-state">У вас в разделе «Мои блюда» пока пусто. Добавьте 1–2 своих блюда!</div>`;
+      return;
+    }
+
+    if (available.length === 0) {
+      container.innerHTML = `<div class="empty-state">Отметьте продукты выше, которые есть у вас дома — и я покажу, что из ваших блюд можно приготовить.</div>`;
+      return;
+    }
+
+    const matching = dishes.map(dish => {
+      const matched = [], missing = [];
+      dish.ingredients.forEach(ing => {
+        if (ingredientMatches(ing, available)) matched.push(ing);
+        else missing.push(ing);
+      });
+      return { dish, matched, missing, ratio: dish.ingredients.length ? matched.length / dish.ingredients.length : 0 };
+    })
+    .filter(x => x.matched.length > 0 && (x.missing.length === 0 || x.ratio >= 0.4))
+    .sort((a, b) => {
+      if (a.missing.length === 0 && b.missing.length > 0) return -1;
+      if (b.missing.length === 0 && a.missing.length > 0) return 1;
+      if (b.ratio !== a.ratio) return b.ratio - a.ratio;
+      return (b.dish.isFavorite ? 1 : 0) - (a.dish.isFavorite ? 1 : 0);
+    });
+
+    if (!matching.length) {
+      container.innerHTML = '<div class="empty-state">Из выбранных продуктов пока не нашлось совпадений среди ваших блюд — отметьте ещё пару продуктов.</div>';
+      return;
+    }
+
+    container.innerHTML = `
+      <h2 style="margin: 8px 0 12px;">Варианты блюд (${matching.length})</h2>
+      <div class="dishes-grid">${matching.map(renderSuggestionCard).join('')}</div>
+    `;
+  }
+
+  function renderSuggestionCard({ dish, missing }) {
+    const isFull = missing.length === 0;
+    const imgHtml = dish.photo ? `<img class="dish-img" src="${dish.photo}" alt="" />` : `<div class="dish-img">🍽️</div>`;
+    return `
+      <div class="dish-card ${dish.isFavorite ? 'is-fav' : ''}">
+        <div class="dish-media">
+          ${imgHtml}
+          <span class="badge dish-status-pill ${isFull ? 'badge-full' : 'badge-part'}">${isFull ? 'Всё есть!' : `Не хватает: ${missing.length}`}</span>
+        </div>
+        <div class="dish-body">
+          <h3 class="dish-title">${escapeHtml(dish.name)}</h3>
+          ${dish.note ? `<div class="dish-note">«${escapeHtml(dish.note)}»</div>` : ''}
+          <div class="dish-ings"><strong>Продукты:</strong> ${dish.ingredients.map(escapeHtml).join(', ')}</div>
+          ${!isFull ? `<div class="missing-box">Докупить: ${missing.map(escapeHtml).join(', ')}</div>` : ''}
+        </div>
+      </div>`;
+  }
+
+  document.getElementById('fridgeSearch').addEventListener('input', renderSuggestions);
+  document.getElementById('clearFridgeBtn').onclick = () => {
+    selectedFridgeIngs.clear();
+    fridgePickerFilter = '';
+    document.getElementById('fridgePickerSearch').value = '';
+    document.getElementById('fridgeSearch').value = '';
+    renderSuggestTab();
+  };
+
+  // --- ВКЛАДКА 3: Мои блюда + Редактирование ---
+  const favFilterBtn = document.getElementById('favFilterBtn');
+  favFilterBtn.addEventListener('click', () => {
+    sortFavoritesFirst = !sortFavoritesFirst;
+    favFilterBtn.classList.toggle('active', sortFavoritesFirst);
+    favFilterBtn.setAttribute('aria-pressed', String(sortFavoritesFirst));
+    renderBookTab();
+  });
+
+  function renderBookTab() {
+    const grid = document.getElementById('bookGrid');
+    const q = norm(document.getElementById('bookSearch').value);
+    let filtered = dishes.filter(d => norm(d.name).includes(q) || d.ingredients.some(i => norm(i).includes(q)));
+    if (sortFavoritesFirst) {
+      filtered = [...filtered].sort((a, b) => (b.isFavorite ? 1 : 0) - (a.isFavorite ? 1 : 0));
+    }
+
+    if (!filtered.length) {
+      grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">Пока пусто. Добавьте своё блюдо!</div>`;
+      return;
+    }
+
+    grid.innerHTML = filtered.map(dish => {
+      const imgHtml = dish.photo ? `<img class="dish-img" src="${dish.photo}" alt="" />` : `<div class="dish-img">🍲</div>`;
+      return `
+        <div class="dish-card ${dish.isFavorite ? 'is-fav' : ''}">
+          ${imgHtml}
+          <div class="dish-body">
+            <div class="dish-header-row">
+              <h3 class="dish-title">${escapeHtml(dish.name)}</h3>
+              ${dish.lastCooked ? `<span class="dish-date">${escapeHtml(dish.lastCooked)}</span>` : ''}
+            </div>
+            ${dish.fromAuthor ? `<div style="font-size:0.82rem; color:var(--accent); margin-bottom:6px; font-weight:600;">Рецепт от: ${escapeHtml(dish.fromAuthor)}</div>` : ''}
+            ${dish.note ? `<div class="dish-note">«${escapeHtml(dish.note)}»</div>` : ''}
+            <div class="dish-ings"><strong>Продукты:</strong> ${dish.ingredients.map(escapeHtml).join(', ')}</div>
+            <div class="dish-actions">
+              <button class="btn btn-secondary btn-sm" onclick="openEditModal('${dish.id}')">✏️ Изменить</button>
+              <div class="dish-actions-right">
+                <button
+                  type="button"
+                  class="btn btn-star btn-sm ${dish.isFavorite ? 'active' : ''}"
+                  onclick="toggleFavorite('${dish.id}')"
+                  aria-label="${dish.isFavorite ? 'Убрать из избранного' : 'Добавить в избранное'}"
+                  title="${dish.isFavorite ? 'Убрать из избранного' : 'В избранное'}"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="12 2.5 14.95 8.48 21.55 9.44 16.77 14.1 17.9 20.67 12 17.56 6.1 20.67 7.23 14.1 2.45 9.44 9.05 8.48 12 2.5" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-trash btn-sm"
+                  onclick="askDeleteDish('${dish.id}')"
+                  aria-label="Удалить блюдо"
+                  title="Удалить блюдо"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="3 6 5 6 21 6" />
+                    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                    <path d="M10 11v6" />
+                    <path d="M14 11v6" />
+                    <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  window.toggleFavorite = function(id) {
+    const d = dishes.find(x => x.id === id);
+    if (!d) return;
+    d.isFavorite = !d.isFavorite;
+    saveState();
+    renderBookTab();
+    renderSuggestions();
+  };
+
+  window.askDeleteDish = function(id) {
+    const dish = dishes.find(d => d.id === id);
+    if (!dish) return;
+    pendingDeleteDishId = id;
+    document.getElementById('deleteConfirmText').textContent = `Вы точно хотите удалить блюдо «${dish.name}» из меню?`;
+    document.getElementById('deleteConfirmModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  };
+
+  function closeDeleteConfirm() {
+    document.getElementById('deleteConfirmModal').classList.remove('open');
+    pendingDeleteDishId = null;
+    if (!editingDishId) document.body.style.overflow = '';
+  }
+
+  document.getElementById('confirmNoBtn').onclick = closeDeleteConfirm;
+
+  document.getElementById('confirmYesBtn').onclick = () => {
+    const dish = dishes.find(d => d.id === pendingDeleteDishId);
+    if (!dish) { closeDeleteConfirm(); return; }
+    const deletedId = dish.id;
+    const deletedName = dish.name;
+    dishes = dishes.filter(x => x.id !== deletedId);
+    saveState();
+    closeDeleteConfirm();
+    if (editingDishId === deletedId) closeEditModal();
+    renderBookTab();
+    renderSuggestions();
+    showToast(`Блюдо «${deletedName}» удалено`, 'error');
+  };
+
+  document.getElementById('deleteConfirmModal').addEventListener('click', (e) => {
+    if (e.target.id === 'deleteConfirmModal') closeDeleteConfirm();
+  });
+
+  document.getElementById('bookSearch').addEventListener('input', renderBookTab);
+
+  function renderEditIngredients() {
+    const wrap = document.getElementById('editSelectedIngsWrap');
+    wrap.innerHTML = '';
+    editIngredients.forEach((ing, idx) => {
+      const chip = document.createElement('div');
+      chip.className = 'chip removable';
+      chip.innerHTML = `${escapeHtml(ing)} <span>×</span>`;
+      chip.onclick = () => {
+        editIngredients.splice(idx, 1);
+        renderEditIngredients();
+        renderEditPicker();
+      };
+      wrap.appendChild(chip);
+    });
+  }
+
+  function renderEditPicker() {
+    renderPickerPanel({
+      containerId: 'editPickerPanel',
+      selectedCheckFn: (item) => editIngredients.some(i => norm(i) === norm(item)),
+      onToggleFn: (item) => {
+        const idx = editIngredients.findIndex(i => norm(i) === norm(item));
+        if (idx >= 0) editIngredients.splice(idx, 1);
+        else editIngredients.push(item.toLowerCase());
+        renderEditIngredients();
+        renderEditPicker();
+      },
+      filterText: editPickerFilter
+    });
+  }
+
+  function addEditIngredient(raw) {
+    splitIngredients(raw).forEach(clean => {
+      if (!editIngredients.some(i => norm(i) === norm(clean))) editIngredients.push(clean);
+    });
+    renderEditIngredients();
+    renderEditPicker();
+  }
+
+  function updateEditPhotoUI() {
+    const preview = document.getElementById('editPhotoPreview');
+    const removeBtn = document.getElementById('editRemovePhotoBtn');
+    if (editPhotoData) {
+      preview.src = editPhotoData;
+      preview.style.display = 'inline-block';
+      removeBtn.style.display = 'inline-flex';
+    } else {
+      preview.src = '';
+      preview.style.display = 'none';
+      removeBtn.style.display = 'none';
+    }
+  }
+
+  window.openEditModal = function(id) {
+    const dish = dishes.find(d => d.id === id);
+    if (!dish) return;
+    editingDishId = id;
+    editIngredients = [...(dish.ingredients || [])];
+    editPhotoData = dish.photo || '';
+    editPickerFilter = '';
+
+    document.getElementById('editDishName').value = dish.name || '';
+    document.getElementById('editDishNote').value = dish.note || '';
+    document.getElementById('editIngInput').value = '';
+    document.getElementById('editPickerSearch').value = '';
+    document.getElementById('editDishPhoto').value = '';
+
+    updateEditPhotoUI();
+    renderEditIngredients();
+    renderEditPicker();
+
+    document.getElementById('editModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  };
+
+  window.closeEditModal = function() {
+    document.getElementById('editModal').classList.remove('open');
+    document.body.style.overflow = '';
+    editingDishId = null;
+  };
+
+  document.getElementById('editModal').addEventListener('click', (e) => {
+    if (e.target.id === 'editModal') closeEditModal();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (pendingDeleteDishId) closeDeleteConfirm();
+      else if (editingDishId) closeEditModal();
+    }
+  });
+
+  document.getElementById('editAddIngBtn').onclick = () => {
+    const inp = document.getElementById('editIngInput');
+    addEditIngredient(inp.value);
+    inp.value = '';
+    inp.focus();
+  };
+
+  document.getElementById('editIngInput').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); document.getElementById('editAddIngBtn').click(); }
+  });
+
+  document.getElementById('editPickerSearch').addEventListener('input', (e) => {
+    editPickerFilter = e.target.value;
+    renderEditPicker();
+  });
+
+  document.getElementById('editDishPhoto').addEventListener('change', async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    editPhotoData = await compressImage(file);
+    updateEditPhotoUI();
+  });
+
+  document.getElementById('editRemovePhotoBtn').onclick = () => {
+    editPhotoData = '';
+    document.getElementById('editDishPhoto').value = '';
+    updateEditPhotoUI();
+  };
+
+  document.getElementById('editDeleteDishBtn').onclick = () => {
+    if (editingDishId) askDeleteDish(editingDishId);
+  };
+
+  document.getElementById('editDishForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const dish = dishes.find(d => d.id === editingDishId);
+    if (!dish) return;
+
+    const pending = document.getElementById('editIngInput').value;
+    if (pending.trim()) { addEditIngredient(pending); document.getElementById('editIngInput').value = ''; }
+    if (editIngredients.length === 0) { showToast('🥕 Оставьте или добавьте хотя бы один продукт!', 'error'); return; }
+
+    let updatedName = document.getElementById('editDishName').value.trim();
+    if (!updatedName) updatedName = generateDishName(editIngredients);
+
+    dish.name = updatedName;
+    dish.ingredients = [...editIngredients];
+    dish.note = document.getElementById('editDishNote').value.trim();
+    dish.photo = editPhotoData;
+
+    saveState();
+    closeEditModal();
+    renderBookTab();
+    renderSuggestions();
+    showToast(`✨ Рецепт «${dish.name}» обновлён!`, 'success');
+  });
+
+  window.deleteDish = function(id) {
+    dishes = dishes.filter(x => x.id !== id);
+    saveState();
+    renderBookTab();
+  };
+
+  document.getElementById('clearAllBtn').onclick = () => {
+    if (confirm('Удалить все блюда из вашего списка?')) {
+      dishes = [];
+      saveState();
+      renderBookTab();
+    }
+  };
+
+  countBadge.textContent = dishes.length;
+  renderFormPicker();
+</script>
+</body>
+</html>
