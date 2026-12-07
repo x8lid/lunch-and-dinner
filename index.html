@@ -54,11 +54,71 @@
 
     /* Шапка */
     .hero-header {
+      position: relative;
       background: radial-gradient(circle at 50% 30%, #2c242c 0%, #221d24 55%, #1e1a20 100%);
       border-bottom: 1px solid rgba(224, 118, 92, 0.35);
       padding: 20px 20px 22px;
       text-align: center;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    .hero-links {
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 5;
+    }
+
+    .hero-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      color: #d6cedc;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1;
+      text-decoration: none;
+      backdrop-filter: blur(6px);
+      transition: all 0.2s ease;
+    }
+
+    .hero-link svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .hero-link--gh svg {
+      color: #ffcf8b;
+    }
+
+    .hero-link--tg svg {
+      color: #2aabee;
+    }
+
+    .hero-link:hover {
+      transform: translateY(-1px);
+      color: #ffffff;
+    }
+
+    .hero-link--gh:hover {
+      background: rgba(255, 209, 92, 0.12);
+      border-color: rgba(255, 209, 92, 0.45);
+      box-shadow: 0 4px 14px rgba(255, 209, 92, 0.16);
+    }
+
+    .hero-link--tg:hover {
+      background: rgba(42, 171, 238, 0.14);
+      border-color: rgba(42, 171, 238, 0.48);
+      box-shadow: 0 4px 14px rgba(42, 171, 238, 0.18);
     }
 
     .hero-logo {
@@ -143,6 +203,14 @@
       font-size: 15px;
       line-height: 1.4;
       color: #c5becb;
+    }
+
+    @media (max-width: 740px) {
+      .hero-links {
+        position: static;
+        justify-content: center;
+        margin-top: 13px;
+      }
     }
 
     @media (max-width: 600px) {
@@ -892,6 +960,34 @@
     Больше никаких вопросов «что приготовить?». Сохраняйте любимые блюда, следите за
     продуктами в холодильнике и находите рецепты из того, что уже есть дома.
   </p>
+
+  <div class="hero-links" aria-label="Ссылки автора">
+    <a
+      href="https://github.com/x8lid"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="hero-link hero-link--gh"
+      title="GitHub: x8lid"
+    >
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
+      </svg>
+      <span>GitHub</span>
+    </a>
+
+    <a
+      href="https://t.me/x8lid"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="hero-link hero-link--tg"
+      title="Telegram: @x8lid"
+    >
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.69-.52.36-1 .53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.24.37-.49 1.03-.75 4.04-1.76 6.74-2.92 8.09-3.48 3.85-1.6 4.65-1.88 5.17-1.89.11 0 .37.03.54.17.14.12.18.28.2.45-.01.06.01.24 0 .37z"/>
+      </svg>
+      <span>Telegram</span>
+    </a>
+  </div>
 </header>
 
 <div class="container">
