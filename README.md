@@ -2,7 +2,7 @@
 
 A lightweight, cozy single-file web app that solves the daily *"What should I cook today?"* question. Save your favorite home recipes and instantly discover what you can make from the ingredients you already have in your kitchen.
 
-**Live Demo:** `https://x8lid.github.io/lunch-and-dinner/` *(replace with your GitHub Pages link)*
+**Live Demo:** https://x8lid.github.io/lunch-and-dinner/
 
 ---
 
