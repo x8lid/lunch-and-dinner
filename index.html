@@ -4,6 +4,26 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Обед и Ужин — домашняя кулинарная книга</title>
+  <meta
+    name="description"
+    content="Домашняя кулинарная книга: сохраняйте любимые блюда с фото и находите рецепты из продуктов, которые уже есть дома."
+  />
+  <link rel="canonical" href="https://lunch-and-dinner.opendeploy.ru/" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjE1IDIyIDkwIDc5Ij48cmVjdCB4PSIxNSIgeT0iMjIiIHdpZHRoPSI5MCIgaGVpZ2h0PSI3OSIgcng9IjE4IiBmaWxsPSIjMWUxYTIwIi8+PGNpcmNsZSBjeD0iNDQiIGN5PSI0OCIgcj0iMTYiIGZpbGw9IiNGRjRENkQiLz48Y2lyY2xlIGN4PSI3MiIgY3k9IjQyIiByPSIxOCIgZmlsbD0iI0ZGRDE2NiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNTYiIHI9IjE0IiBmaWxsPSIjMDZENkEwIi8+PHBhdGggZD0iTTE4IDU4SDEwMkMxMDAgODQgODIgOTggNjAgOThDMzggOTggMjAgODQgMTggNThaIiBmaWxsPSIjZmZmZmZmIiBmaWxsLW9wYWNpdHk9IjAuMjUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLW9wYWNpdHk9IjAuNyIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48L3N2Zz4="
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Обед и Ужин" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:title" content="Обед и Ужин — домашняя кулинарная книга" />
+  <meta
+    property="og:description"
+    content="Сохраняйте любимые блюда с фото и находите рецепты из продуктов, которые уже есть дома."
+  />
+  <meta property="og:url" content="https://lunch-and-dinner.opendeploy.ru/" />
+  <meta name="twitter:card" content="summary" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1529,7 +1549,6 @@
           <span>Избранное</span>
         </button>
       </div>
-      <button type="button" class="btn btn-danger btn-sm" id="clearAllBtn">Очистить мои блюда</button>
     </div>
     <div id="bookGrid" class="dishes-grid"></div>
   </section>
@@ -2699,14 +2718,6 @@
     dishes = dishes.filter(x => x.id !== id);
     saveState();
     renderBookTab();
-  };
-
-  document.getElementById('clearAllBtn').onclick = () => {
-    if (confirm('Удалить все блюда из вашего списка?')) {
-      dishes = [];
-      saveState();
-      renderBookTab();
-    }
   };
 
   countBadge.textContent = dishes.length;
